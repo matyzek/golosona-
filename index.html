@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Golosona – Italská restaurace Praha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --black:  #0D0B08;
+      --dark:   #141008;
+      --dark2:  #1c1508;
+      --red:    #C41E3A;
+      --red2:   #e02040;
+      --gold:   #D4A849;
+      --gold2:  #F0C060;
+      --cream:  #F5E6C8;
+      --white:  #FDFAF5;
+      --grey:   #9a9080;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--dark); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+      padding: 0 5vw; height: 70px;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: all 0.4s;
+    }
+
+    nav.scrolled {
+      background: rgba(13,11,8,0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(212,168,73,0.15);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--white);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+    }
+
+    .nav-logo span { color: var(--gold); }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 4px; list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: rgba(255,255,255,0.65);
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 6px;
+      letter-spacing: 0.04em;
+      transition: all 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-reserve {
+      background: var(--red) !important;
+      color: #fff !important;
+      padding: 9px 20px !important;
+      border-radius: 8px !important;
+      font-weight: 600 !important;
+    }
+
+    .nav-reserve:hover { background: var(--red2) !important; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(196,30,58,0.4) !important; }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 24px; height: 2px; background: var(--white); border-radius: 2px; transition: all 0.3s; }
+
+    /* ── HERO ── */
+    .hero {
+      height: 100vh; min-height: 700px;
+      position: relative; overflow: hidden;
+      display: flex; align-items: center;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.pexels.com/photos/4237243/pexels-photo-4237243.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop');
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.08);
+      transition: transform 12s ease;
+      filter: brightness(0.45);
+    }
+
+    .hero.loaded .hero-bg { transform: scale(1); }
+
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(13,11,8,0.85) 0%,
+        rgba(13,11,8,0.4) 50%,
+        rgba(196,30,58,0.08) 100%
+      );
+    }
+
+    .hero-overlay2 {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 40%;
+      background: linear-gradient(to top, rgba(13,11,8,1) 0%, transparent 100%);
+    }
+
+    /* Floating grain texture */
+    .hero-grain {
+      position: absolute; inset: 0;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      padding: 0 5vw;
+      max-width: 750px;
+    }
+
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: var(--gold);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero-tag::before, .hero-tag::after {
+      content: '';
+      width: 40px; height: 1px;
+      background: var(--gold);
+      opacity: 0.6;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(4rem, 10vw, 9rem);
+      font-weight: 900;
+      line-height: 0.9;
+      color: var(--white);
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold);
+      display: block;
+    }
+
+    .hero-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.6);
+      letter-spacing: 0.06em;
+      margin-bottom: 44px;
+      font-style: italic;
+    }
+
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .btn-gold {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--gold);
+      color: var(--black);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 15px 32px;
+      border-radius: 100px;
+      border: none; cursor: pointer;
+      transition: all 0.3s;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .btn-gold:hover { background: var(--gold2); transform: translateY(-2px); box-shadow: 0 12px 30px rgba(212,168,73,0.35); }
+
+    .btn-outline-gold {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: transparent; color: rgba(255,255,255,0.75);
+      text-decoration: none; font-weight: 500; font-size: 0.85rem;
+      padding: 15px 30px; border-radius: 100px;
+      border: 1px solid rgba(212,168,73,0.35);
+      transition: all 0.3s; cursor: pointer;
+      letter-spacing: 0.04em;
+    }
+
+    .btn-outline-gold:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* Scroll indicator */
+    .scroll-down {
+      position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+      z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+
+    .scroll-down span {
+      font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+    }
+
+    .scroll-line {
+      width: 1px; height: 50px;
+      background: linear-gradient(to bottom, rgba(212,168,73,0.6), transparent);
+      animation: scrollPulse 2s ease infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 1; transform: scaleY(1); }
+      50% { opacity: 0.4; transform: scaleY(0.7); }
+    }
+
+    /* ── TICKER ── */
+    .ticker {
+      background: var(--red);
+      padding: 14px 0;
+      overflow: hidden;
+    }
+
+    .ticker-track {
+      display: inline-flex; white-space: nowrap;
+      animation: tick 20s linear infinite;
+    }
+
+    .ticker-track span {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.9rem;
+      font-style: italic;
+      color: rgba(255,255,255,0.85);
+      padding: 0 30px;
+    }
+
+    .ticker-track span.dot { color: rgba(255,255,255,0.4); font-size: 0.5rem; vertical-align: middle; font-style: normal; padding: 0 10px; }
+
+    @keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ── SECTION COMMONS ── */
+    .sec-eyebrow {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--gold);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .sec-eyebrow::before {
+      content: '';
+      width: 30px; height: 1px;
+      background: var(--gold); opacity: 0.6;
+    }
+
+    h2.sec-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+    }
+
+    h2.sec-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .sec-desc {
+      font-size: 0.92rem;
+      color: var(--grey);
+      line-height: 1.75;
+      margin-top: 14px;
+    }
+
+    .divider {
+      display: flex; align-items: center; gap: 16px;
+      margin: 18px 0;
+    }
+
+    .divider::before, .divider::after {
+      content: ''; flex: 1; height: 1px;
+      background: linear-gradient(to right, transparent, rgba(212,168,73,0.3), transparent);
+    }
+
+    .divider-icon { color: var(--gold); font-size: 1rem; }
+
+    /* ── ABOUT ── */
+    .about {
+      padding: 120px 5vw;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-photos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 280px 200px;
+      gap: 12px;
+    }
+
+    .about-photo {
+      border-radius: 12px; overflow: hidden;
+      position: relative;
+    }
+
+    .about-photo img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      display: block; transition: transform 0.5s ease;
+    }
+
+    .about-photo:hover img { transform: scale(1.06); }
+
+    .about-photo.tall { grid-row: 1 / 3; }
+
+    .about-photo::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 50%, rgba(13,11,8,0.5) 100%);
+      pointer-events: none;
+    }
+
+    .about-text { }
+    .about-text .sec-eyebrow { }
+    .about-text h2 { margin-bottom: 20px; }
+
+    .about-p {
+      font-size: 0.93rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.8;
+      margin-bottom: 14px;
+    }
+
+    .about-features {
+      display: flex; flex-direction: column; gap: 16px;
+      margin-top: 28px;
+    }
+
+    .af-item {
+      display: flex; align-items: flex-start; gap: 14px;
+    }
+
+    .af-icon {
+      font-size: 1.4rem;
+      line-height: 1;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .af-text strong { display: block; font-size: 0.88rem; font-weight: 600; color: var(--white); margin-bottom: 2px; }
+    .af-text span { font-size: 0.8rem; color: var(--grey); }
+
+    /* ── MENU SECTION ── */
+    .menu-section {
+      padding: 100px 5vw;
+      background: var(--dark);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .menu-section::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 600px; height: 600px;
+      background: radial-gradient(ellipse, rgba(196,30,58,0.06) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .menu-header {
+      display: flex; justify-content: space-between;
+      align-items: flex-end; margin-bottom: 60px; gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .menu-tabs {
+      display: flex; gap: 4px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.5);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 8px 18px;
+      border-radius: 100px;
+      cursor: pointer;
+      transition: all 0.25s;
+      letter-spacing: 0.04em;
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+      background: rgba(255,255,255,0.04);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .menu-item {
+      background: var(--dark2);
+      padding: 24px 28px;
+      display: flex; align-items: center; gap: 20px;
+      transition: all 0.3s;
+      cursor: default;
+      border-left: 3px solid transparent;
+    }
+
+    .menu-item:hover {
+      background: rgba(212,168,73,0.05);
+      border-left-color: var(--gold);
+    }
+
+    .mi-icon { font-size: 1.6rem; flex-shrink: 0; }
+
+    .mi-body { flex: 1; }
+
+    .mi-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+
+    .mi-desc {
+      font-size: 0.77rem;
+      color: var(--grey);
+      line-height: 1.5;
+    }
+
+    .mi-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--gold);
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .menu-item.featured {
+      grid-column: span 2;
+      background: linear-gradient(135deg, rgba(196,30,58,0.1) 0%, rgba(212,168,73,0.05) 100%);
+      border-color: rgba(196,30,58,0.3);
+    }
+
+    .menu-item.featured .mi-name { font-size: 1.15rem; }
+    .menu-item.featured .mi-price { font-size: 1.3rem; color: var(--red2); }
+
+    .menu-soup {
+      display: flex; gap: 2px; margin-bottom: 2px;
+    }
+
+    .menu-soup .menu-item { flex: 1; }
+
+    .daily-date {
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.9rem;
+      color: var(--grey);
+      margin-bottom: 28px;
+    }
+
+    /* ── PIZZA SHOWCASE ── */
+    .pizzas {
+      padding: 100px 5vw;
+    }
+
+    .pizza-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 56px;
+    }
+
+    .pizza-card {
+      position: relative; border-radius: 16px;
+      overflow: hidden; cursor: pointer;
+      aspect-ratio: 4/5;
+    }
+
+    .pizza-card img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .pizza-card:hover img { transform: scale(1.08); }
+
+    .pizza-card-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 30%, rgba(13,11,8,0.95) 100%);
+      transition: opacity 0.3s;
+    }
+
+    .pizza-card-body {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 28px 24px;
+    }
+
+    .pizza-badge {
+      display: inline-block;
+      background: var(--red);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 100px;
+      margin-bottom: 8px;
+    }
+
+    .pizza-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+
+    .pizza-desc {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.5;
+    }
+
+    .pizza-price {
+      position: absolute; top: 18px; right: 18px;
+      background: rgba(13,11,8,0.8);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(212,168,73,0.3);
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 100px;
+    }
+
+    .pizza-card.big { grid-row: span 1; }
+
+    /* ── OVEN SECTION ── */
+    .oven-section {
+      position: relative; height: 520px;
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .oven-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.pexels.com/photos/30971782/pexels-photo-30971782.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop');
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.35);
+      transition: transform 0.1s linear;
+    }
+
+    .oven-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(13,11,8,0.8) 0%, rgba(13,11,8,0.3) 50%, rgba(13,11,8,0.8) 100%);
+    }
+
+    .oven-content {
+      position: relative; z-index: 2;
+      text-align: center; padding: 0 5vw; max-width: 700px;
+    }
+
+    .oven-content h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 4rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .oven-content h2 em {
+      font-style: italic; color: var(--gold);
+    }
+
+    .oven-content p {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.7;
+    }
+
+    /* ── GALLERY ── */
+    .gallery {
+      padding: 90px 5vw;
+      background: var(--dark);
+    }
+
+    .gallery-header { text-align: center; margin-bottom: 48px; }
+
+    .gal-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: 220px 220px;
+      gap: 10px;
+    }
+
+    .gal-item {
+      border-radius: 12px; overflow: hidden;
+      position: relative; cursor: pointer;
+    }
+
+    .gal-item img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      display: block; transition: transform 0.5s ease;
+    }
+
+    .gal-item:hover img { transform: scale(1.08); }
+
+    .gal-item::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: rgba(13,11,8,0.2);
+      opacity: 0; transition: opacity 0.3s;
+    }
+
+    .gal-item:hover::after { opacity: 1; }
+
+    .gal-item.wide { grid-column: span 2; }
+    .gal-item.tall { grid-row: span 2; }
+
+    /* ── DELIVERY ── */
+    .delivery {
+      padding: 100px 5vw;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .delivery-text .sec-desc { max-width: 440px; }
+
+    .delivery-badges {
+      display: flex; gap: 16px; margin-top: 32px; flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--dark2);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 16px 22px;
+      text-decoration: none;
+      color: var(--white);
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: all 0.3s;
+    }
+
+    .badge:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+    .badge-icon { font-size: 1.3rem; }
+
+    .delivery-img {
+      position: relative; border-radius: 20px; overflow: hidden;
+    }
+
+    .delivery-img img {
+      width: 100%; height: 400px;
+      object-fit: cover; object-position: center;
+      display: block;
+    }
+
+    .delivery-img::before {
+      content: '';
+      position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(135deg, rgba(196,30,58,0.15) 0%, transparent 60%);
+    }
+
+    /* ── CONTACT ── */
+    .contact {
+      padding: 100px 5vw;
+      background: var(--dark);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+    }
+
+    .contact-info .sec-title { margin-bottom: 36px; }
+
+    .c-item {
+      display: flex; align-items: flex-start; gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .c-icon {
+      font-size: 1.3rem; flex-shrink: 0; margin-top: 2px;
+    }
+
+    .c-label {
+      font-size: 0.68rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.12em;
+      color: var(--gold); margin-bottom: 4px;
+    }
+
+    .c-val {
+      font-size: 0.95rem; color: rgba(255,255,255,0.75);
+      line-height: 1.6;
+    }
+
+    .c-val a { color: rgba(255,255,255,0.75); text-decoration: none; transition: color 0.2s; }
+    .c-val a:hover { color: var(--gold); }
+
+    .hours-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 6px; margin-top: 6px;
+    }
+
+    .hour-row {
+      display: flex; justify-content: space-between;
+      font-size: 0.82rem; padding: 6px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .hour-row .day { color: var(--grey); }
+    .hour-row .time { color: var(--white); font-weight: 500; }
+
+    /* Contact form */
+    .contact-form {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 20px;
+      padding: 40px;
+    }
+
+    .cf-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 28px;
+    }
+
+    .cf-title em { font-style: italic; color: var(--gold); }
+
+    .fg { margin-bottom: 14px; }
+
+    .fg label {
+      display: block; font-size: 0.7rem;
+      font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.1em; color: rgba(255,255,255,0.35);
+      margin-bottom: 7px;
+    }
+
+    .fg input, .fg textarea, .fg select {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 13px 16px;
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.25s;
+      -webkit-appearance: none;
+    }
+
+    .fg input:focus, .fg textarea:focus, .fg select:focus {
+      border-color: var(--gold);
+      background: rgba(212,168,73,0.05);
+    }
+
+    .fg textarea { height: 100px; resize: vertical; }
+    .fg-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #080604;
+      border-top: 1px solid rgba(212,168,73,0.1);
+      padding: 70px 5vw 30px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 50px;
+      margin-bottom: 50px;
+    }
+
+    .footer-brand .nav-logo {
+      display: block; margin-bottom: 16px; font-size: 1.8rem;
+    }
+
+    .footer-brand p {
+      font-size: 0.83rem;
+      color: rgba(255,255,255,0.3);
+      line-height: 1.7;
+      max-width: 250px;
+    }
+
+    .footer-divider {
+      width: 40px; height: 2px;
+      background: var(--red);
+      margin: 14px 0;
+    }
+
+    .footer-col h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.28);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 18px;
+    }
+
+    .footer-col ul {
+      list-style: none; display: flex;
+      flex-direction: column; gap: 10px;
+    }
+
+    .footer-col ul li a {
+      font-size: 0.84rem;
+      color: rgba(255,255,255,0.42);
+      text-decoration: none; transition: color 0.2s;
+    }
+
+    .footer-col ul li a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 26px;
+      display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+
+    .footer-bottom p { font-size: 0.74rem; color: rgba(255,255,255,0.2); }
+    .footer-bottom a { color: rgba(255,255,255,0.2); text-decoration: none; }
+    .footer-bottom a:hover { color: var(--gold); }
+
+    /* ── REVEAL ANIMATIONS ── */
+    .rv, .rvl, .rvr, .rvs {
+      opacity: 0;
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .rv  { transform: translateY(35px); }
+    .rvl { transform: translateX(-35px); }
+    .rvr { transform: translateX(35px); }
+    .rvs { transform: scale(0.94); }
+
+    .rv.on, .rvl.on, .rvr.on, .rvs.on {
+      opacity: 1;
+      transform: translate(0) scale(1);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1000px) {
+      .about { grid-template-columns: 1fr; gap: 50px; }
+      .pizza-grid { grid-template-columns: 1fr 1fr; }
+      .gal-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .gal-item.wide { grid-column: span 1; }
+      .gal-item.tall { grid-row: span 1; }
+      .delivery { grid-template-columns: 1fr; }
+      .contact { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 30px; }
+    }
+
+    @media (max-width: 700px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .menu-item.featured { grid-column: span 1; }
+      .pizza-grid { grid-template-columns: 1fr; }
+      .gal-grid { grid-template-columns: 1fr 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      .fg-row { grid-template-columns: 1fr; }
+      .hours-grid { grid-template-columns: 1fr; }
+      .about-photos { grid-template-columns: 1fr; grid-template-rows: auto; }
+      .about-photo.tall { grid-row: auto; }
+    }
+
+    /* Entry animation */
+    .hero-content { animation: hFade 1s ease both 0.2s; }
+    @keyframes hFade {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Floating decoration */
+    .deco-line {
+      display: flex; align-items: center; gap: 12px;
+      margin: 20px 0;
+    }
+
+    .deco-line::before, .deco-line::after {
+      content: ''; flex: 1; height: 1px;
+      background: linear-gradient(to right, transparent, rgba(212,168,73,0.25), transparent);
+    }
+
+    .deco-line span {
+      font-size: 0.6rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--gold);
+      opacity: 0.6;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="nav">
+  <a href="#" class="nav-logo">GOLO<span>SO</span>NA</a>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#pizzy">Pizzy</a></li>
+    <li><a href="#galerie">Galerie</a></li>
+    <li><a href="#rozvoz">Rozvoz</a></li>
+    <li><a href="#kontakt" class="nav-reserve">Rezervace</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-overlay2"></div>
+  <div class="hero-grain"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag">Italská restaurace · Praha 10</div>
+    <h1>
+      Pravá<br>
+      <em>italská</em><br>
+      kuchyně
+    </h1>
+    <p class="hero-sub">Pizza z kamenné pece · Pasta · Antipasti</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-gold">Denní menu →</a>
+      <a href="#kontakt" class="btn-outline-gold">Rezervovat stůl</a>
+    </div>
+  </div>
+
+  <div class="scroll-down">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>Pizza</span><span class="dot">◆</span>
+    <span>Pasta</span><span class="dot">◆</span>
+    <span>Risotto</span><span class="dot">◆</span>
+    <span>Gnocchi</span><span class="dot">◆</span>
+    <span>Antipasti</span><span class="dot">◆</span>
+    <span>Insalata Caprese</span><span class="dot">◆</span>
+    <span>Spaghetti Bolognese</span><span class="dot">◆</span>
+    <span>Rozvoz</span><span class="dot">◆</span>
+    <span>Obchodní centrum Europark · Praha 10</span><span class="dot">◆</span>
+    <span>Pizza</span><span class="dot">◆</span>
+    <span>Pasta</span><span class="dot">◆</span>
+    <span>Risotto</span><span class="dot">◆</span>
+    <span>Gnocchi</span><span class="dot">◆</span>
+    <span>Antipasti</span><span class="dot">◆</span>
+    <span>Insalata Caprese</span><span class="dot">◆</span>
+    <span>Spaghetti Bolognese</span><span class="dot">◆</span>
+    <span>Rozvoz</span><span class="dot">◆</span>
+    <span>Obchodní centrum Europark · Praha 10</span><span class="dot">◆</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="o-nas">
+  <div class="about-photos">
+    <div class="about-photo tall rvs">
+      <img src="https://images.pexels.com/photos/30971782/pexels-photo-30971782.jpeg?auto=compress&cs=tinysrgb&w=800&h=1100&fit=crop" alt="Kamenná pec" />
+    </div>
+    <div class="about-photo rvs">
+      <img src="https://images.pexels.com/photos/29021173/pexels-photo-29021173.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Pizza" />
+    </div>
+    <div class="about-photo rvs">
+      <img src="https://images.pexels.com/photos/3534750/pexels-photo-3534750.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Interiér restaurace" />
+    </div>
+  </div>
+
+  <div class="about-text rvr">
+    <div class="sec-eyebrow">O nás</div>
+    <h2 class="sec-title">
+      Italská tradice<br>
+      <em>v srdci Prahy</em>
+    </h2>
+    <div class="divider"><div class="divider-icon">✦</div></div>
+    <p class="about-p">Vítejte v Golosoně — italské restauraci v Obchodním centru Europark v Praze 10. Naším posláním je přinést vám autentickou italskou kuchyni plnou chutí, vůní a vášně.</p>
+    <p class="about-p">Každá pizza je připravena v tradiční kamenné peci, těsto ručně vytvarováno a přísady pečlivě vybrány pro maximální chuťový zážitek.</p>
+
+    <div class="about-features">
+      <div class="af-item">
+        <div class="af-icon">🔥</div>
+        <div class="af-text">
+          <strong>Kamenná pec</strong>
+          <span>Pravá italská pizza pečená v tradiční kamenné peci</span>
+        </div>
+      </div>
+      <div class="af-item">
+        <div class="af-icon">🌿</div>
+        <div class="af-text">
+          <strong>Čerstvé suroviny</strong>
+          <span>Denně čerstvé ingredience, poctivá italská kuchyně</span>
+        </div>
+      </div>
+      <div class="af-item">
+        <div class="af-icon">🛵</div>
+        <div class="af-text">
+          <strong>Rozvoz po Praze</strong>
+          <span>Donáška přes Wolt a Dáme Jídlo — rychle a pohodlně</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="menu-header">
+    <div class="rvl">
+      <div class="sec-eyebrow">Denní nabídka</div>
+      <h2 class="sec-title">Co dnes<br><em>vaříme</em></h2>
+    </div>
+    <div class="menu-tabs rvr">
+      <button class="tab-btn active">Polévky</button>
+      <button class="tab-btn">Hlavní jídla</button>
+      <button class="tab-btn">Pizzy</button>
+    </div>
+  </div>
+
+  <p class="daily-date rv">🗓 Denní nabídka · dokud zásoby vydrží</p>
+
+  <!-- Speciální nabídka -->
+  <div class="menu-grid">
+    <div class="menu-item featured rv">
+      <div class="mi-icon">⭐</div>
+      <div class="mi-body">
+        <div class="mi-name">Dnešní Specialita — Gnocchi s kuřecím masem a špenátem</div>
+        <div class="mi-desc">Domácí gnocchi, šťavnaté kuřecí maso, čerstvý špenát + domácí čaj v ceně</div>
+      </div>
+      <div class="mi-price">179 Kč</div>
+    </div>
+
+    <!-- Polévky -->
+    <div class="menu-item rv">
+      <div class="mi-icon">🍲</div>
+      <div class="mi-body">
+        <div class="mi-name">Kuřecí vývar</div>
+        <div class="mi-desc">S nudlemi a čerstvou zeleninou</div>
+      </div>
+      <div class="mi-price">49 Kč</div>
+    </div>
+
+    <div class="menu-item rv">
+      <div class="mi-icon">🍲</div>
+      <div class="mi-body">
+        <div class="mi-name">Čočková polévka</div>
+        <div class="mi-desc">S klobásou, vydatná a hustá</div>
+      </div>
+      <div class="mi-price">49 Kč</div>
+    </div>
+
+    <!-- Hlavní jídla -->
+    <div class="menu-item rv">
+      <div class="mi-icon">🍝</div>
+      <div class="mi-body">
+        <div class="mi-name">Spaghetti Bolognese</div>
+        <div class="mi-desc">Klasická bolognese z hovězího ragù, čerstvé bylinky</div>
+      </div>
+      <div class="mi-price">165 Kč</div>
+    </div>
+
+    <div class="menu-item rv">
+      <div class="mi-icon">🥩</div>
+      <div class="mi-body">
+        <div class="mi-name">Míchaný smažený řízek</div>
+        <div class="mi-desc">S letním bramborovým salátem</div>
+      </div>
+      <div class="mi-price">169 Kč</div>
+    </div>
+
+    <div class="menu-item rv">
+      <div class="mi-icon">🐟</div>
+      <div class="mi-body">
+        <div class="mi-name">Filet z pangasia</div>
+        <div class="mi-desc">Pečený s citronem a čerstvým rozmarýnem</div>
+      </div>
+      <div class="mi-price">179 Kč</div>
+    </div>
+
+    <div class="menu-item rv">
+      <div class="mi-icon">🥗</div>
+      <div class="mi-body">
+        <div class="mi-name">Insalata Caprese</div>
+        <div class="mi-desc">Mozzarella, rajčata, čerstvá bazalka, olivový olej</div>
+      </div>
+      <div class="mi-price">165 Kč</div>
+    </div>
+
+    <!-- Pizzy denní -->
+    <div class="menu-item rv">
+      <div class="mi-icon">🍕</div>
+      <div class="mi-body">
+        <div class="mi-name">Pizza Karolina</div>
+        <div class="mi-desc">Čerstvé suroviny z kamenné pece</div>
+      </div>
+      <div class="mi-price">155 Kč</div>
+    </div>
+
+    <div class="menu-item rv">
+      <div class="mi-icon">🍕</div>
+      <div class="mi-body">
+        <div class="mi-name">Pizza Fantazie</div>
+        <div class="mi-desc">Bohatá kombinace italských ingrediencí</div>
+      </div>
+      <div class="mi-price">165 Kč</div>
+    </div>
+
+    <div class="menu-item rv">
+      <div class="mi-icon">🍕</div>
+      <div class="mi-body">
+        <div class="mi-name">Pizza Palermo</div>
+        <div class="mi-desc">Tradiční sicilský recept, pálivá chutě</div>
+      </div>
+      <div class="mi-price">175 Kč</div>
+    </div>
+
+    <!-- Příplatky -->
+    <div class="menu-item rv" style="opacity:0.6;">
+      <div class="mi-icon">📦</div>
+      <div class="mi-body">
+        <div class="mi-name">Příplatky</div>
+        <div class="mi-desc">Obal na menu +10 Kč · Pizza box +15 Kč</div>
+      </div>
+      <div class="mi-price" style="font-size:0.85rem; color: var(--grey);">+10 / +15 Kč</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PIZZA SHOWCASE -->
+<section class="pizzas" id="pizzy">
+  <div style="text-align:center;" class="rv">
+    <div class="sec-eyebrow" style="justify-content:center;">Naše pizzy</div>
+    <h2 class="sec-title">Z kamenné<br><em>pece přímo k vám</em></h2>
+    <p class="sec-desc" style="max-width:480px; margin: 14px auto 0;">Každá pizza ručně vytvarovaná, pečená v pravé italské kamenné peci na ideální teplotu.</p>
+  </div>
+
+  <div class="pizza-grid">
+    <div class="pizza-card rv">
+      <img src="https://images.pexels.com/photos/29021173/pexels-photo-29021173.jpeg?auto=compress&cs=tinysrgb&w=800&h=1000&fit=crop" alt="Pizza s prosciuttem" />
+      <div class="pizza-card-overlay"></div>
+      <div class="pizza-card-body">
+        <span class="pizza-badge">Bestseller</span>
+        <div class="pizza-name">Pizza Prosciutto</div>
+        <div class="pizza-desc">Prosciutto crudo, rukola, cherry rajčata, parmazán</div>
+      </div>
+      <div class="pizza-price">175 Kč</div>
+    </div>
+
+    <div class="pizza-card rv">
+      <img src="https://images.pexels.com/photos/13814644/pexels-photo-13814644.jpeg?auto=compress&cs=tinysrgb&w=800&h=1000&fit=crop" alt="Pizza detail" />
+      <div class="pizza-card-overlay"></div>
+      <div class="pizza-card-body">
+        <span class="pizza-badge">Doporučujeme</span>
+        <div class="pizza-name">Pizza Fantazie</div>
+        <div class="pizza-desc">Prosciutto, rukola, sušená rajčata, olivový olej</div>
+      </div>
+      <div class="pizza-price">165 Kč</div>
+    </div>
+
+    <div class="pizza-card rv">
+      <img src="https://images.pexels.com/photos/10802332/pexels-photo-10802332.jpeg?auto=compress&cs=tinysrgb&w=800&h=1000&fit=crop" alt="Pizza se špenátem" />
+      <div class="pizza-card-overlay"></div>
+      <div class="pizza-card-body">
+        <span class="pizza-badge">Nová</span>
+        <div class="pizza-name">Pizza Karolina</div>
+        <div class="pizza-desc">Čerstvý špenát, kuřecí maso, mozzarella, smetana</div>
+      </div>
+      <div class="pizza-price">155 Kč</div>
+    </div>
+
+    <div class="pizza-card rv" style="grid-column: span 2;">
+      <img src="https://images.pexels.com/photos/6697454/pexels-photo-6697454.jpeg?auto=compress&cs=tinysrgb&w=1400&h=700&fit=crop" alt="Dvě pizzy" style="object-position: center 40%;" />
+      <div class="pizza-card-overlay"></div>
+      <div class="pizza-card-body">
+        <span class="pizza-badge">Klasika</span>
+        <div class="pizza-name">Pizza Palermo</div>
+        <div class="pizza-desc">Salám, šunka, olivy, paprika, houby — sicilská inspirace</div>
+      </div>
+      <div class="pizza-price">175 Kč</div>
+    </div>
+
+    <div class="pizza-card rv">
+      <img src="https://images.pexels.com/photos/2918521/pexels-photo-2918521.jpeg?auto=compress&cs=tinysrgb&w=800&h=1000&fit=crop" alt="Výběr pizz" />
+      <div class="pizza-card-overlay"></div>
+      <div class="pizza-card-body">
+        <span class="pizza-badge">Na výběr</span>
+        <div class="pizza-name">Denní výběr</div>
+        <div class="pizza-desc">Každý den nová pizza — ptejte se obsluhy</div>
+      </div>
+      <div class="pizza-price">od 155 Kč</div>
+    </div>
+  </div>
+</section>
+
+<!-- OVEN PARALLAX -->
+<div class="oven-section">
+  <div class="oven-bg" id="ovenBg"></div>
+  <div class="oven-overlay"></div>
+  <div class="oven-content rv">
+    <div class="sec-eyebrow" style="justify-content:center; margin-bottom:14px;">Naše tajemství</div>
+    <h2>Pečeme v pravé<br><em>kamenné peci</em></h2>
+    <div class="deco-line"><span>✦</span></div>
+    <p>Naše kamenná pec dosahuje teploty přes 400 °C. Výsledkem je křupavé těsto, dokonale roztavená mozzarella a nezapomenutelná italská chuť.</p>
+  </div>
+</div>
+
+<!-- GALLERY -->
+<section class="gallery" id="galerie">
+  <div class="gallery-header rv">
+    <div class="sec-eyebrow" style="justify-content:center;">Galerie</div>
+    <h2 class="sec-title">Pohled<br><em>do naší kuchyně</em></h2>
+  </div>
+
+  <div class="gal-grid">
+    <div class="gal-item wide rv"><img src="https://images.pexels.com/photos/4237243/pexels-photo-4237243.jpeg?auto=compress&cs=tinysrgb&w=1200&h=600&fit=crop" alt="Italský stůl" /></div>
+    <div class="gal-item rv"><img src="https://images.pexels.com/photos/30971782/pexels-photo-30971782.jpeg?auto=compress&cs=tinysrgb&w=600&h=500&fit=crop" alt="Pec" /></div>
+    <div class="gal-item rv"><img src="https://images.pexels.com/photos/29021173/pexels-photo-29021173.jpeg?auto=compress&cs=tinysrgb&w=600&h=500&fit=crop" alt="Pizza prosciutto" /></div>
+    <div class="gal-item rv"><img src="https://images.pexels.com/photos/3534750/pexels-photo-3534750.jpeg?auto=compress&cs=tinysrgb&w=600&h=500&fit=crop" alt="Interiér" /></div>
+    <div class="gal-item rv"><img src="https://images.pexels.com/photos/769969/pexels-photo-769969.jpeg?auto=compress&cs=tinysrgb&w=600&h=500&fit=crop" alt="Pasta" /></div>
+    <div class="gal-item rv"><img src="https://images.pexels.com/photos/6287525/pexels-photo-6287525.jpeg?auto=compress&cs=tinysrgb&w=600&h=500&fit=crop" alt="Bolognese" /></div>
+    <div class="gal-item rv"><img src="https://images.pexels.com/photos/941861/pexels-photo-941861.jpeg?auto=compress&cs=tinysrgb&w=600&h=500&fit=crop" alt="Víno" /></div>
+    <div class="gal-item rv"><img src="https://images.pexels.com/photos/7780260/pexels-photo-7780260.jpeg?auto=compress&cs=tinysrgb&w=600&h=500&fit=crop" alt="Pizza moment" /></div>
+  </div>
+</section>
+
+<!-- DELIVERY -->
+<section class="delivery" id="rozvoz">
+  <div class="delivery-text rvl">
+    <div class="sec-eyebrow">Rozvoz</div>
+    <h2 class="sec-title">Italsko<br><em>až k vám domů</em></h2>
+    <div class="divider"><div class="divider-icon">✦</div></div>
+    <p class="about-p">Nemůžete přijít osobně? Objednejte si naše pizzy, pasty a denní menu přes platformy Wolt nebo Dáme Jídlo — rychle, pohodlně, teplé.</p>
+    <p class="about-p">Pizza box dostupný za příplatek 15 Kč. Obal na menu za 10 Kč.</p>
+
+    <div class="delivery-badges">
+      <a href="https://wolt.com" target="_blank" class="badge">
+        <span class="badge-icon">🔵</span>
+        Wolt
+      </a>
+      <a href="https://www.damejidlo.cz" target="_blank" class="badge">
+        <span class="badge-icon">🟠</span>
+        Dáme Jídlo
+      </a>
+    </div>
+  </div>
+
+  <div class="delivery-img rvr">
+    <img src="https://images.pexels.com/photos/708587/pexels-photo-708587.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Pizza na rozvoz" />
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="kontakt">
+  <div class="contact-info rvl">
+    <div class="sec-eyebrow">Kontakt</div>
+    <h2 class="sec-title">Najděte<br><em>nás</em></h2>
+
+    <div class="c-item">
+      <div class="c-icon">📍</div>
+      <div>
+        <div class="c-label">Adresa</div>
+        <div class="c-val">Obchodní centrum Europark<br>Nákupní 389/3, Praha 10 – Štěrboholy<br>PSČ: 102 00</div>
+      </div>
+    </div>
+
+    <div class="c-item">
+      <div class="c-icon">📞</div>
+      <div>
+        <div class="c-label">Telefon</div>
+        <div class="c-val">
+          <a href="tel:272660605">272 660 605</a><br>
+          <a href="tel:773556559">773 556 559</a> <span style="font-size:0.78rem; color: var(--grey);">(Michal Žáček)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="c-item">
+      <div class="c-icon">✉️</div>
+      <div>
+        <div class="c-label">E-mail</div>
+        <div class="c-val">
+          <a href="mailto:golosona@email.cz">golosona@email.cz</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="c-item">
+      <div class="c-icon">🕐</div>
+      <div>
+        <div class="c-label">Otevírací doba</div>
+        <div class="hours-grid" style="margin-top:8px;">
+          <div class="hour-row"><span class="day">Po – Pá</span><span class="time">10:00 – 21:00</span></div>
+          <div class="hour-row"><span class="day">Sobota</span><span class="time">11:00 – 21:00</span></div>
+          <div class="hour-row"><span class="day">Neděle</span><span class="time">11:00 – 20:00</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-form rvr">
+    <div class="cf-title">Rezervujte <em>stůl</em></div>
+    <div class="fg-row">
+      <div class="fg"><label>Jméno</label><input type="text" placeholder="Jan Novák" /></div>
+      <div class="fg"><label>Telefon</label><input type="tel" placeholder="+420 xxx xxx xxx" /></div>
+    </div>
+    <div class="fg-row">
+      <div class="fg"><label>Datum</label><input type="date" /></div>
+      <div class="fg"><label>Počet osob</label>
+        <select>
+          <option>1 osoba</option><option>2 osoby</option><option>3 osoby</option>
+          <option>4 osoby</option><option>5 osob</option><option>6 a více</option>
+        </select>
+      </div>
+    </div>
+    <div class="fg"><label>Poznámka</label><textarea placeholder="Speciální požadavky, alergie, narozeniny..."></textarea></div>
+    <button class="btn-gold" id="reserveBtn" style="width:100%; justify-content:center; border-radius:10px; letter-spacing:0.06em;">
+      Odeslat rezervaci ✦
+    </button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo" style="font-family:'Playfair Display',serif; font-size:1.6rem; font-weight:700; color:var(--white); text-decoration:none; display:block; margin-bottom:16px;">GOLO<span style="color:var(--gold);">SO</span>NA</a>
+      <div class="footer-divider"></div>
+      <p>Italská restaurace v srdci Prahy 10. Pravá pizza z kamenné pece, čerstvá pasta a italská pohostinnost každý den.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Menu</h4>
+      <ul>
+        <li><a href="#menu">Denní menu</a></li>
+        <li><a href="#pizzy">Pizzy</a></li>
+        <li><a href="#menu">Pasta</a></li>
+        <li><a href="#menu">Antipasti</a></li>
+        <li><a href="#rozvoz">Rozvoz</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Restaurace</h4>
+      <ul>
+        <li><a href="#o-nas">O nás</a></li>
+        <li><a href="#galerie">Galerie</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+        <li><a href="#kontakt">Rezervace</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Kontakt</h4>
+      <ul>
+        <li><a href="tel:272660605">272 660 605</a></li>
+        <li><a href="mailto:golosona@email.cz">golosona@email.cz</a></li>
+        <li><a href="#">OC Europark, Praha 10</a></li>
+        <li><a href="#">Nákupní 389/3</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2024 Golosona – Italská restaurace · Pizzeria GoLoSoNa Prima Basta s.r.o. · IČ: 24226921</p>
+    <div style="display:flex; gap:16px;">
+      <a href="https://www.primabasta.cz">Prima Basta</a>
+      <a href="https://www.zarivaperla.cz">Zářivá Perla</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Navbar scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 60), { passive: true });
+
+  // Hero zoom
+  setTimeout(() => document.getElementById('hero').classList.add('loaded'), 100);
+
+  // Parallax oven
+  const ovenBg = document.getElementById('ovenBg');
+  window.addEventListener('scroll', () => {
+    if (!ovenBg) return;
+    const rect = ovenBg.parentElement.getBoundingClientRect();
+    if (rect.bottom > 0 && rect.top < window.innerHeight) {
+      const p = (window.innerHeight - rect.top) / (window.innerHeight + rect.height);
+      ovenBg.style.transform = `translateY(${(p - 0.5) * 80}px)`;
+    }
+  }, { passive: true });
+
+  // Scroll reveal
+  const rvEls = document.querySelectorAll('.rv, .rvl, .rvr, .rvs');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('on'), i * 100);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  rvEls.forEach(el => obs.observe(el));
+
+  // Reserve button
+  document.getElementById('reserveBtn')?.addEventListener('click', e => {
+    e.preventDefault();
+    const btn = e.currentTarget;
+    btn.textContent = '✓ Rezervace odeslána — brzy se ozveme!';
+    btn.style.background = '#2d6a2d';
+    setTimeout(() => {
+      btn.textContent = 'Odeslat rezervaci ✦';
+      btn.style.background = '';
+    }, 4000);
+  });
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); window.scrollTo({ top: t.offsetTop - 70, behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>
